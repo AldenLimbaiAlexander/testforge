@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Plan, execute and monitor manual software test cases in your local QA workspace.">
+  <title>Dashboard · TestForge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2325223f'/%3E%3Cpath d='m3 12 13-7 13 7-13 7z' fill='%23c5baff'/%3E%3Cpath d='m3 17 4-2 9 5 9-5 4 2-13 7z' fill='%239a85ff'/%3E%3Cpath d='m3 22 4-2 9 5 9-5 4 2-13 7z' fill='%23795bf5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-brand" viewBox="0 0 32 32"><path fill="#c5baff" d="m2 11 14-8 14 8-14 8z"/><path fill="#9a85ff" d="m2 16 5-3 9 5 9-5 5 3-14 8z"/><path fill="#795bf5" d="m2 21 5-3 9 5 9-5 5 3-14 8z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-cases" viewBox="0 0 24 24"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M15 2H6a3 3 0 0 0-3 3v11m7-5h6m-6 4h4"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v17h18M8 15v-4m5 4V6m5 9v-6"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+      <symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m-6 0 6-6"/></symbol>
+      <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 18 12-12"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-workspace" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V4h8v2M3 11h18"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    </defs>
+  </svg>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Workspace sidebar">
+      <a class="brand" href="#dashboard" aria-label="TestForge dashboard"><svg aria-hidden="true"><use href="#i-brand"/></svg><span>TestForge</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-item" href="#dashboard" data-route="dashboard" aria-label="Dashboard" title="Dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+        <a class="nav-item" href="#cases" data-route="cases" aria-label="Test cases" title="Test cases"><svg class="icon"><use href="#i-cases"/></svg><span>Test cases</span><small id="nav-count"></small></a>
+        <a class="nav-item" href="#report" data-route="report" aria-label="Execution report" title="Execution report"><svg class="icon"><use href="#i-chart"/></svg><span>Execution report</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" id="light-mode" aria-label="Light mode" title="Light mode"><svg class="icon"><use href="#i-sun"/></svg><span>Light</span></button>
+          <button type="button" id="dark-mode" aria-label="Dark mode" title="Dark mode"><svg class="icon"><use href="#i-moon"/></svg><span>Dark</span></button>
+        </div>
+        <button class="collapse" id="collapse" type="button" aria-controls="sidebar"><svg class="icon"><use href="#i-panel"/></svg><span>Collapse sidebar</span></button>
+      </div>
+    </aside>
+    <button id="scrim" class="scrim" tabindex="-1" aria-label="Close navigation" hidden></button>
+    <div id="surface" class="surface">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><svg class="icon"><use href="#i-workspace"/></svg><span>Workspace</span><span class="slash">/</span><strong id="crumb">Dashboard</strong></div>
+        <div class="local-status"><i class="dot"></i><span>Local workspace</span></div>
+        <span class="avatar" aria-label="Quality assurance workspace">QA</span>
+      </header>
+      <main id="main" tabindex="-1">
+        <noscript><p class="notice">Enable JavaScript to use TestForge.</p></noscript>
+        <p id="storage-error" class="notice" role="alert" hidden></p>
+        <section id="dashboard-view" aria-labelledby="dashboard-heading">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="hero-date"><svg class="icon"><use href="#i-date"/></svg><time id="today"></time></p>
+              <h1 id="dashboard-heading" tabindex="-1">Quality dashboard</h1>
+              <p>Monitor test execution and keep track of quality across your modules.</p>
+              <button type="button" class="btn primary" data-new><svg class="icon"><use href="#i-plus"/></svg>New test case</button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-grid"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="stack-layer layer-back"></div><div class="stack-layer layer-middle"></div>
+              <div class="art-window">
+                <div class="art-bar"><i></i><i></i><i></i><b></b></div>
+                <div class="art-code"><b>✓</b><i></i><em></em></div><div class="art-code"><b>✓</b><i></i><em></em></div><div class="art-code"><b>✓</b><i></i><em></em></div>
+              </div>
+              <div class="art-stamp">✓</div><span class="art-spark spark-one">+</span><span class="art-spark spark-two">+</span>
+            </div>
+          </div>
+          <div id="metrics" class="metrics" aria-label="Test case counts"></div>
+          <div class="charts">
+            <section class="panel chart-panel">
+              <div class="panel-header"><div><h2>Execution overview</h2><p>Distribution by execution status</p></div><svg class="panel-icon icon"><use href="#i-pulse"/></svg></div>
+              <div class="execution-body"><div id="donut" class="donut" aria-hidden="true"><div><strong id="donut-total">0</strong><span>Total cases</span></div></div><ul id="legend" class="legend" aria-label="Status distribution"></ul></div>
+              <div class="rate-strip"><span><svg class="icon"><use href="#i-chart"/></svg>Test pass rate</span><strong id="dashboard-rate"></strong></div>
+            </section>
+            <section class="panel chart-panel">
+              <div class="panel-header"><div><h2>Module coverage</h2><p>Passed or failed cases per module</p></div><svg class="panel-icon icon"><use href="#i-chart"/></svg></div>
+              <div id="module-bars" class="module-bars"></div>
+            </section>
+          </div>
+          <section class="panel table-panel" aria-labelledby="recent-heading">
+            <div class="panel-header"><div><h2 id="recent-heading">Recent test cases</h2><p>Latest updates in your workspace</p></div><a class="btn subtle" href="#cases" id="view-all">View all cases</a></div>
+            <div class="table-wrap" id="recent-table"></div>
+          </section>
+        </section>
+        <section id="cases-view" aria-labelledby="cases-heading" hidden>
+          <div class="page-heading"><div><h1 id="cases-heading" tabindex="-1">Test cases</h1><p>Create, review and execute your test cases.</p></div><button class="btn primary" data-new><svg class="icon"><use href="#i-plus"/></svg>New test case</button></div>
+          <section class="panel table-panel">
+            <div class="filters">
+              <label class="search-label"><span>Search cases</span><span class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search by title, ID or module"></span></label>
+              <label>Status<select id="status-filter"></select></label>
+              <label>Priority<select id="priority-filter"></select></label>
+              <label>Module<select id="module-filter"></select></label>
+            </div>
+            <div class="list-toolbar"><p id="matches" role="status"></p><button class="text-btn" id="clear-filters">Clear filters</button><button class="btn subtle" id="export"><svg class="icon"><use href="#i-download"/></svg>Export CSV</button></div>
+            <div class="table-wrap" id="all-table"></div>
+          </section>
+        </section>
+        <section id="report-view" aria-labelledby="report-heading" hidden>
+          <div class="page-heading"><div><h1 id="report-heading" tabindex="-1">Execution report</h1><p>Review test outcomes and outstanding work by module.</p></div></div>
+          <div class="report-metrics" id="report-metrics"></div>
+          <section class="panel table-panel"><div class="panel-header"><div><h2>Module breakdown</h2><p>Counts use each case’s latest recorded status.</p></div></div><div class="table-wrap" id="report-table"></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><p class="dialog-meta" id="dialog-meta"></p><h2 id="dialog-title"></h2></div><button id="dialog-close" class="icon-btn" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p id="dialog-error" class="notice" role="alert" hidden></p>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
